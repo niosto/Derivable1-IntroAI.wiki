@@ -4,6 +4,11 @@
 
 ### Descripción ##
 
+### Individuo: ###
+
+-- Cronograma de materias para toda la carrera --
+--
+
 ### Materias y Dependencias ###
 
 -- Cálculo 3: 
