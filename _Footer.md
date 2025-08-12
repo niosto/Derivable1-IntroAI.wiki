@@ -74,7 +74,7 @@ Esta forma de representar un cronograma como un vector de longitud fija con ente
 - antiPairs: List<(A,B)> (no coincidir)
 - groupedCourses: List<Group{members, preferTogetherDistance}>
 
-##Hard constraints (reparar/invalidate)
+## Hard constraints (reparar/invalidate)
 - Prerrequisitos (A antes que B).
 - Valor de semestre dentro de 1..M.
 - Materia ofrecida sólo en semestres válidos.
