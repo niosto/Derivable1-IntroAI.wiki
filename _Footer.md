@@ -95,11 +95,11 @@ fitness = 1 / (1 + cost)
 
 ## Parámetros sugeridos (variables)
 
-* penalizacionPrerrequisitos:
-- Número de prerrequisitos violados, considerando que penalizacionPrerrequisitos = count(semester(B) ≤ semester(A)) para cada (A → B).
+penalizacionPrerrequisitos:
+* Número de prerrequisitos violados, considerando que penalizacionPrerrequisitos = count(semester(B) ≤ semester(A)) para cada (A → B).
 
 penalizacionCreditos:
-- Desviación promedio de créditos por semestre respecto al objetivo: penalizacionCreditos = average(|credits_s - targetCredits| / targetCredits).
+* Desviación promedio de créditos por semestre respecto al objetivo: penalizacionCreditos = average(|credits_s - targetCredits| / targetCredits).
 
 penalizacionDificultad:
 - Varianza o desviación estándar de dificultad entre semestres: penalizacionDificultad = stddev(dificultad_semestre).
