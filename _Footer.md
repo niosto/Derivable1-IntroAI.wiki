@@ -93,7 +93,7 @@ Definir un cost(solution) como combinación ponderada de componentes, luego conv
 ### Ejemplo:
 fitness = 1 / (1 + cost)
 
-## Componentes sugeridos (normalizados)
+## Parámetros sugeridos
 - Pr_score — Prerrequisitos violados (usar gaps).
 - Cr_score — Desviación de créditos por semestre.
 - Df_score — Varianza / desviación de dificultad entre semestres.
@@ -101,7 +101,9 @@ fitness = 1 / (1 + cost)
 - Ns_score — Número de semestres usados vs ideal.
 - Cp_score — Conflictos de coreq / antiPairs.
 
-### Cost Ejemplo:
+### Ejemplo de Cost:
+
+- Idea: una suma ponderada, los diferentes parámetros en una suma ponderada, cada parámetro por su respectivo peso según el ajuste
 
 cost = w_prereq * Pr_score
      + w_credits * Cr_score
