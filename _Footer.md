@@ -70,4 +70,12 @@ Esta forma de representar un cronograma como un vector de longitud fija con ente
 - corequisites : List<id> (opcional)
 - tags : Set<String> (lab, proyecto, teoría)
 
+## Program / Constraints
+- maxSemesters (M)
+- minCreditsPerSemester, maxCreditsPerSemester
+- targetCredits
+- targetDifficultyPerSemester
+- maxCoursesPerSemester (opcional)
+- prerequisiteRules (pueden soportar AND/OR si es necesario)
+
 
