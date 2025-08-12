@@ -41,3 +41,35 @@ Materia 7 → Semestre 5
 Materia 8 → Semestre 6
 
 Materia 9 → Semestre 6
+
+## Estructura:
+
+Esta forma de representar un cronograma como un vector de longitud fija con enteros ofrece ventajas clave:
+
+Simplicidad y uniformidad
+
+Todos los cromosomas tienen la misma longitud (N materias).
+
+No hay necesidad de manejar estructuras complejas o de tamaño variable.
+
+Compatibilidad con operadores genéticos estándar
+
+Los métodos clásicos de cruce (1 punto, 2 puntos, uniforme) y mutación funcionan directamente sobre el arreglo sin transformaciones previas.
+
+Codificación directa y sin ambigüedades
+
+Un índice siempre representa la misma materia.
+
+Un valor siempre representa un semestre válido.
+
+Fácil verificación de restricciones
+
+Es rápido revisar prerrequisitos, cargas académicas y distribución de dificultad recorriendo el vector una sola vez.
+
+Traducción inmediata a formato legible
+
+La decodificación a una tabla de semestres es directa: agrupar por el valor del gen.
+
+Escalabilidad
+
+Funciona igual de bien con 20, 50 o 200 materias, solo cambia la longitud del vector.
