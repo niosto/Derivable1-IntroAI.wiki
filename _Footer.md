@@ -127,8 +127,8 @@ cost = w_prereq * Pr_score
 - Por qué: evitar semestres sobrecargados (riesgo de abandono) o demasiado livianos (ineficiencia). Penalizar proporcionalmente facilita que el algoritmo busque soluciones balanceadas en vez de imponer reglas absolutas que podrían bloquear buenas soluciones.
 
 ### Verificar prerrequisitos obligatorios
--Qué se hace: para cada relación de prerrequisito (A → B) comprobar que la materia A esté en un semestre anterior al de B. Si no se cumple, sumar una penalización fuerte (o marcar el individuo como inválido si se desea tratar como hard constraint).
--Por qué: los prereqs son reglas estructurales del plan de estudios; su incumplimiento produce cronogramas no viables. Aplicar una penalización alta (o reparación) asegura que las soluciones finalistas respeten la secuencia académica necesaria.
+- Qué se hace: para cada relación de prerrequisito (A → B) comprobar que la materia A esté en un semestre anterior al de B. Si no se cumple, sumar una penalización fuerte (o marcar el individuo como inválido si se desea tratar como hard constraint).
+- Por qué: los prereqs son reglas estructurales del plan de estudios; su incumplimiento produce cronogramas no viables. Aplicar una penalización alta (o reparación) asegura que las soluciones finalistas respeten la secuencia académica necesaria.
 
 ### Evaluar componentes sugeridos (pares preferentes)
 - Qué se hace: para cada par de materias que idealmente deben estar cercanas (p. ej. A seguido de B), medir la distancia en semestres entre A y B. Si la distancia supera un umbral recomendado, aplicar una penalización creciente según cuánto supere ese umbral.
