@@ -111,3 +111,44 @@ cost = w_prereq * Pr_score
      + w_sep * Sp_score
      + w_semesters * Ns_score
      + w_conflicts * Cp_score
+
+## Evaluacion del desempeño de un agente:
+
+### Inicializar acumuladores
+- Qué se hace: crear variables para acumular penalizaciones y/o beneficios (por ejemplo: penalización_total, beneficios_total) y cualquier métrica por semestre (créditos, dificultad).
+- Por qué: centralizar las métricas permite combinar después todos los criterios en una única puntuación coherente.
+
+### Decodificar el agente y agrupar por semestre
+- Qué se hace: convertir el vector de asignaciones en un cronograma legible: para cada semestre reunir la lista de materias asignadas, y calcular totales por semestre (créditos sumados, suma de dificultades, número de materias).
+- Por qué: las penalizaciones y comprobaciones (balance de créditos, dificultad, huecos, etc.) se aplican por semestre o comparando semestres, por lo que es necesario trabajar sobre la estructura agrupada.
+
+### Evaluar cargas por semestre (créditos y dificultad)
+- Qué se hace: para cada semestre comparar los créditos totales con el objetivo/min-max; comparar la dificultad acumulada con un objetivo o entre semestres. Si hay exceso o déficit, añadir una penalización proporcional.
+- Por qué: evitar semestres sobrecargados (riesgo de abandono) o demasiado livianos (ineficiencia). Penalizar proporcionalmente facilita que el algoritmo busque soluciones balanceadas en vez de imponer reglas absolutas que podrían bloquear buenas soluciones.
+
+### Verificar prerrequisitos obligatorios
+Qué se hace: para cada relación de prerrequisito (A → B) comprobar que la materia A esté en un semestre anterior al de B. Si no se cumple, sumar una penalización fuerte (o marcar el individuo como inválido si se desea tratar como hard constraint).
+Por qué: los prereqs son reglas estructurales del plan de estudios; su incumplimiento produce cronogramas no viables. Aplicar una penalización alta (o reparación) asegura que las soluciones finalistas respeten la secuencia académica necesaria.
+
+### Evaluar componentes sugeridos (pares preferentes)
+- Qué se hace: para cada par de materias que idealmente deben estar cercanas (p. ej. A seguido de B), medir la distancia en semestres entre A y B. Si la distancia supera un umbral recomendado, aplicar una penalización creciente según cuánto supere ese umbral.
+- Por qué: estas relaciones no son obligatorias pero sí pedagógicamente deseables. Penalizarlas suavemente guía al AG hacia cronogramas más coherentes sin forzar restricciones rígidas.
+
+### Penalizar huecos y dispersión innecesaria
+- Qué se hace: detectar semestres vacíos entre semestres con materias y sumar una penalización por “huecos intermedios”. Detectar secuencias que han sido fragmentadas excesivamente (por ejemplo, materias estrechamente relacionadas separadas por muchos semestres) y añadir una penalización adicional.
+- Por qué: los huecos intermedios y las dispersiónes grandes suelen producir planes dispersos y poco prácticos; penalizarlos mejora la usabilidad del cronograma final.
+
+### Otras penalizaciones y chequeos (conflictos, ofertas)
+- Qué se hace: aplicar penalizaciones por conflictos de corequisitos o por materias colocadas en semestres donde no se ofrecen. Sumar penalizaciones por reglas adicionales (p. ej. límite de materias por semestre si existe).
+- Por qué: garantizar que el cronograma respete tanto reglas formales (oferta) como restricciones operativas (máximo de materias) mejora su viabilidad operativa.
+
+### Normalizar, ponderar y combinar en la puntuación final
+- Qué se hace: normalizar cada componente (por ejemplo, convertir cada tipo de penalización a un rango comparable), aplicar los pesos definidos para cada criterio y sumar para obtener un coste total. A partir de ese coste se obtiene el fitness (por ejemplo, fitness = 1 / (1 + coste) o fitness = beneficios  penalizaciones).
+- Por qué: normalización y ponderación permiten combinar criterios heterogéneos (créditos, distancia, número de violaciones) en una sola medida de calidad; la forma final (inversión o resta) depende de si el AG trabaja con maximización o minimización.
+
+### Resultado de la evaluación
+Qué se devuelve: para el individuo evaluado conviene retornar al menos:
+- El fitness (valor escalar).
+- El cronograma decodificado (lista de materias por semestre) para uso posterior o visualización.
+- Un detalle de métricas (penalizaciones por tipo, créditos por semestre, número de violaciones) para diagnóstico.
+Por qué: disponer de métricas desagregadas ayuda a ajustar pesos, depurar la función de costo y explicar por qué una solución fue buena o mala.
