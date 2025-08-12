@@ -1,25 +1,4 @@
-# Algoritmos Genéticos #
+# Proyecto: Generación de cronogramas universtiarios con algoritmos genéticos
 
-## Organizador Materias Semestre ##
-
-### Descripción ##
-
-### Planteamiento ###
-Individuo
-Resultado Optimo
-Maximiza/Minimizar
-Parametros que influyen en la funcion de fitness (score)
-
-
-Este rpoyecto busca con uso de 
-### Objetivo ###
- 
-Minimizar la dificultad del semestre
-### Individuo: ###
-
--- Cronograma de materias para toda la carrera. 
--- Cada semestre se deben ver 6 materias.
-
-### Materias y Dependencias ###
-
--- Cálculo 3: 
+## Objetivo: Diseñar un sistema que genere cronogramas óptimos de materias distribuidas en semestres, utilizando un algoritmo genético (AG).
+El sistema buscará un balance entre carga académica, dificultad, requisitos previos y secuencia lógica de las asignaturas.
