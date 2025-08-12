@@ -46,8 +46,7 @@ Materia 9 → Semestre 6
 
 Esta forma de representar un cronograma como un vector de longitud fija con enteros ofrece ventajas clave:
 
-Simplicidad y uniformidad
-
+- Simplicidad y uniformidad
 Todos los cromosomas tienen la misma longitud (N materias).
 
 No hay necesidad de manejar estructuras complejas o de tamaño variable.
