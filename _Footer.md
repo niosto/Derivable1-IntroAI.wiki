@@ -62,12 +62,12 @@ Esta forma de representar un cronograma como un vector de longitud fija con ente
 ## Estructuras:
 
 ### Materia: 
--id : int / String
--name : String
--credits : int (o float)
--difficulty : float (ej. 1..5)
--prerequisites : List<id>
--corequisites : List<id> (opcional)
--tags : Set<String> (lab, proyecto, teoría)
+- id : int / String
+- name : String
+- credits : int (o float)
+- difficulty : float (ej. 1..5)
+- prerequisites : List<id>
+- corequisites : List<id> (opcional)
+- tags : Set<String> (lab, proyecto, teoría)
 
 
