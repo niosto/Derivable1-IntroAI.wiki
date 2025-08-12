@@ -87,4 +87,25 @@ Esta forma de representar un cronograma como un vector de longitud fija con ente
 - Minimizar semestres usados.
 - Evitar demasiadas materias difíciles juntas.
 
+## Función de aptitud (fitness / cost)
+Definir un cost(solution) como combinación ponderada de componentes, luego convertir a fitness:
 
+### Ejemplo:
+fitness = 1 / (1 + cost)
+
+## Componentes sugeridos (normalizados)
+- Pr_score — Prerrequisitos violados (usar gaps).
+- Cr_score — Desviación de créditos por semestre.
+- Df_score — Varianza / desviación de dificultad entre semestres.
+- Sp_score — Separación de materias relacionadas respecto a ideal_gap.
+- Ns_score — Número de semestres usados vs ideal.
+- Cp_score — Conflictos de coreq / antiPairs.
+
+### Cost Ejemplo:
+
+cost = w_prereq * Pr_score
+     + w_credits * Cr_score
+     + w_difficulty * Df_score
+     + w_sep * Sp_score
+     + w_semesters * Ns_score
+     + w_conflicts * Cp_score
