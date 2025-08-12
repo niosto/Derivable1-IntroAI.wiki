@@ -93,24 +93,41 @@ Definir un cost(solution) como combinación ponderada de componentes, luego conv
 ### Ejemplo:
 fitness = 1 / (1 + cost)
 
-## Parámetros sugeridos
-- Pr_score — Prerrequisitos violados (usar gaps).
-- Cr_score — Desviación de créditos por semestre.
-- Df_score — Varianza / desviación de dificultad entre semestres.
-- Sp_score — Separación de materias relacionadas respecto a ideal_gap.
-- Ns_score — Número de semestres usados vs ideal.
-- Cp_score — Conflictos de coreq / antiPairs.
+## Parámetros sugeridos (variables)
+
+### penalizacionPrerrequisitos
+Número de prerrequisitos violados, considerando que
+penalizacionPrerrequisitos = count(semester(B) ≤ semester(A)) para cada (A → B).
+
+### penalizacionCreditos
+Desviación promedio de créditos por semestre respecto al objetivo:
+penalizacionCreditos = average(|credits_s - targetCredits| / targetCredits).
+
+### penalizacionDificultad
+Varianza o desviación estándar de dificultad entre semestres:
+penalizacionDificultad = stddev(dificultad_semestre).
+
+### penalizacionSeparacionMaterias
+Penalización por distancia mayor a la ideal entre materias relacionadas:
+penalizacionSeparacionMaterias = average(min(1, |semester(A) - semester(B)| / idealGap)).
+
+### penalizacionDuracionPlan
+Penaliza si el número de semestres usados excede el ideal:
+penalizacionDuracionPlan = max(0, (usedSemesters - idealSemesters) / (maxSemesters - idealSemesters)).
+
+### penalizacionConflictosCoreqAnti
+Conteo de conflictos por materias que no deben estar juntas o deben coincidir y no lo hacen.
 
 ### Ejemplo de Cost:
 
 - Idea: una suma ponderada, los diferentes parámetros en una suma ponderada, cada parámetro por su respectivo peso según el ajuste
 
-cost = w_prereq * Pr_score
-     + w_credits * Cr_score
-     + w_difficulty * Df_score
-     + w_sep * Sp_score
-     + w_semesters * Ns_score
-     + w_conflicts * Cp_score
+costo = w_pr * penalizacionPrerrequisitos
+      + w_cr * penalizacionCreditos
+      + w_df * penalizacionDificultad
+      + w_sp * penalizacionSeparacionMaterias
+      + w_ns * penalizacionDuracionPlan
+      + w_cp * penalizacionConflictosCoreqAnti
 
 ## Evaluacion del desempeño de un agente:
 
