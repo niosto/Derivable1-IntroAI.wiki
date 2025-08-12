@@ -42,7 +42,7 @@ Materia 8 → Semestre 6
 
 Materia 9 → Semestre 6
 
-## Estructura:
+## Ventajas:
 
 Esta forma de representar un cronograma como un vector de longitud fija con enteros ofrece ventajas clave:
 
@@ -58,4 +58,16 @@ Esta forma de representar un cronograma como un vector de longitud fija con ente
 - Es rápido revisar prerrequisitos, cargas académicas y distribución de dificultad recorriendo el vector una sola vez.
 - Traducción inmediata a formato legible
 - La decodificación a una tabla de semestres es directa: agrupar por el valor del gen.
+
+## Estructuras:
+
+### Materia: 
+-id : int / String
+-name : String
+-credits : int (o float)
+-difficulty : float (ej. 1..5)
+-prerequisites : List<id>
+-corequisites : List<id> (opcional)
+-tags : Set<String> (lab, proyecto, teoría)
+
 
