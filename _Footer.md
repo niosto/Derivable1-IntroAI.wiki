@@ -69,4 +69,22 @@ Esta forma de representar un cronograma como un vector de longitud fija con ente
 - maxCoursesPerSemester (opcional)
 - prerequisiteRules (pueden soportar AND/OR si es necesario)
 
+## Relations / Preferencias
+- mustFollowPairs: List<(A,B, min_gap, ideal_gap_weight)>
+- antiPairs: List<(A,B)> (no coincidir)
+- groupedCourses: List<Group{members, preferTogetherDistance}>
+
+##Hard constraints (reparar/invalidate)
+- Prerrequisitos (A antes que B).
+- Valor de semestre dentro de 1..M.
+- Materia ofrecida sólo en semestres válidos.
+- (Opcional) Créditos por semestre estrictos.
+
+## Soft constraints (penalización)
+- Balance de créditos por semestre.
+- Balance de dificultad por semestre.
+- Separación de materias relacionadas.
+- Minimizar semestres usados.
+- Evitar demasiadas materias difíciles juntas.
+
 
