@@ -22,25 +22,16 @@ S = [1, 1, 2, 2, 3, 4, 4, 5, 6, 6]
 
 ### Decodificiación:
 
-Materia 0 → Semestre 1
-
-Materia 1 → Semestre 1
-
-Materia 2 → Semestre 2
-
-Materia 3 → Semestre 2
-
-Materia 4 → Semestre 3
-
-Materia 5 → Semestre 4
-
-Materia 6 → Semestre 4
-
-Materia 7 → Semestre 5
-
-Materia 8 → Semestre 6
-
-Materia 9 → Semestre 6
+- Materia 0 → Semestre 1
+- Materia 1 → Semestre 1
+- Materia 2 → Semestre 2
+- Materia 3 → Semestre 2
+- Materia 4 → Semestre 3
+- Materia 5 → Semestre 4
+- Materia 6 → Semestre 4
+- Materia 7 → Semestre 5
+- Materia 8 → Semestre 6
+- Materia 9 → Semestre 6
 
 ## Ventajas:
 
