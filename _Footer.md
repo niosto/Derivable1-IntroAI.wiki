@@ -100,7 +100,7 @@ Número de prerrequisitos violados, considerando que
 penalizacionPrerrequisitos = count(semester(B) ≤ semester(A)) para cada (A → B).
 
 - penalizacionCreditos:
-Desviación promedio de créditos por semestre respecto al objetivo:
+* Desviación promedio de créditos por semestre respecto al objetivo:
 penalizacionCreditos = average(|credits_s - targetCredits| / targetCredits).
 
 - penalizacionDificultad:
