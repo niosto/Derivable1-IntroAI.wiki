@@ -3,25 +3,6 @@
 
 La Torre de Hanoi es un clásico en problemas de búsqueda: sencillo de describir, pero con un crecimiento exponencial en la dificultad que lo hace muy interesante para analizar completitud, optimalidad, tiempo y memoria de los algoritmos.
 
-## Modelado del problema: Torre de Hanoi
-
-**Estados:** distribución de los discos en las tres torres.
-
-Ejemplo con 3 discos: ((3,2,1), (), ()) significa que todos los discos están en la primera torre, de mayor a menor.
-
-**Estado inicial:** todos los discos en una torre.
-Ejemplo: ((3,2,1), (), ()).
-
-**Estado meta:** todos los discos en la torre destino.
-Ejemplo: ((), (), (3,2,1)).
-
-**Acciones:** mover el disco superior de una torre a otra, siempre que:
-
-La torre de destino esté vacía, o
-
-El disco superior de la torre destino sea mayor que el disco que se mueve.
-
-**Costo:** cada movimiento cuesta 1.
 
 ## Algoritmos usados y su justificación:
 - Se usó Breadh First Search (BFS) y A* debido a que el problema de la Torre de Hanoi requiere siempre de "pasos" los cuales se pueden catalogar como costo unitario, pero aun se puede hacer uso de una heuristica adecuada que nos puede permitir hacer una busqueda un poco mas informada, permitiendo mermar el tiempo y la memoria al explorar menos nodos.
@@ -75,3 +56,58 @@ Ambos son óptimos (encuentran el mínimo número de movimientos).
 BFS nos da una línea base: es simple, garantiza optimalidad, pero es costoso en tiempo y memoria.
 
 A*, con una buena heurística, reduce el número de nodos expandidos, mejorando la eficiencia respecto a BFS, aunque sigue siendo exponencial.
+
+
+## Modelado del problema: Torre de Hanoi
+
+**Estados:** distribución de los discos en las tres torres.
+
+Ejemplo con 3 discos: ((3,2,1), (), ()) significa que todos los discos están en la primera torre, de mayor a menor.
+
+**Estado inicial:** todos los discos en una torre.
+Ejemplo: ((3,2,1), (), ()).
+
+**Estado meta:** todos los discos en la torre destino.
+Ejemplo: ((), (), (3,2,1)).
+
+**Acciones:** mover el disco superior de una torre a otra, siempre que la torre de destino esté vacía, o el disco superior de la torre destino sea mayor que el disco que se mueve.
+
+**Resultado:** se realiza con la funcion generar_sucesores(estado) el cual recorre cada torre de izquierda a derecha y si no esta vacia, selecciona el disco disponible y lo compara con las demas torres en donde se podria colocar, si la torre está vacia o tiene discos mayores, entonces se porcede a agregar eel disco en la torre destino y eliminarlo de la torre origen, y cada nuevo "estado" es guardado en una lista que es retornada.
+
+**Costo:** cada movimiento cuesta 1 ya que no tiene realmente un esfuerzo distinto mover un disco x o y en una torre u otra.
+
+<img width="1123" height="537" alt="image" src="https://github.com/user-attachments/assets/b182cd53-315b-4440-b3fe-ffd5fe6c5b87" />
+
+## Diseño de la heuristica
+
+La heurística usada fue:
+
+<img width="573" height="33" alt="image" src="https://github.com/user-attachments/assets/711228a5-fb4e-44fc-a2d0-55305190d391" />
+
+donde:
+
+- 𝑠 es un estado (una configuración de discos en las 3 torres).
+- La torre meta (destino) se suele elegir como la tercera torre.
+
+Ejemplo:
+
+<img width="192" height="30" alt="image" src="https://github.com/user-attachments/assets/9b3bd482-2fab-4345-a15f-1ca59b7f36b5" />
+
+Aquí hay 2 discos fuera de la torre meta ⇒ ℎ(𝑠)=2
+
+### ¿De dónde surge?
+
+Surge de una aproximación mínima al número de movimientos que faltan:
+
+- Cada disco que no está en la torre final, necesariamente deberá moverse al menos una vez.
+- Por lo tanto, contar cuántos discos no están en la torre final nos da una cota inferior del número de movimientos restantes.
+
+### Admisibilidad
+
+Una heurística es admisible si nunca sobreestima el costo real al estado meta.
+
+-En Torre de Hanoi, el costo real mínimo desde un estado dado es al menos igual al número de discos mal colocados.
+-Nuestra heurística solo cuenta discos mal colocados, sin considerar restricciones adicionales (como tener que mover discos pequeños antes de mover los grandes).
+
+<img width="133" height="28" alt="image" src="https://github.com/user-attachments/assets/f0730cb3-703d-4cbd-abda-e2bb628bc65c" />
+
