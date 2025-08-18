@@ -111,3 +111,18 @@ Una heurística es admisible si nunca sobreestima el costo real al estado meta.
 
 <img width="133" height="28" alt="image" src="https://github.com/user-attachments/assets/f0730cb3-703d-4cbd-abda-e2bb628bc65c" />
 
+### Consistencia
+
+Una heurística es consistente si para todo estado 𝑠 y sucesor 𝑠′: **h(s)≤c(s,s′)+h(s′)**
+
+- Si movemos un disco hacia la torre meta → el número de discos fuera de la meta disminuye en 1.
+Entonces:
+
+<img width="450" height="32" alt="image" src="https://github.com/user-attachments/assets/60479e18-0f17-4fae-a336-40f88c658106" />
+
+- Si movemos un disco fuera de la torre meta → el número de discos fuera de la meta aumenta en 1.
+Entonces:
+
+<img width="455" height="34" alt="image" src="https://github.com/user-attachments/assets/671fba09-221f-47fc-8bad-8876d5c9ad86" />
+
+
