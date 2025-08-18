@@ -4,7 +4,7 @@ La Torre de Hanoi es un clásico en problemas de búsqueda: sencillo de describi
 
 
 ## Algoritmos usados y su justificación:
-- Se usó Breadh First Search (BFS) y A* debido a que el problema de la Torre de Hanoi requiere siempre de "pasos" los cuales se pueden catalogar como costo unitario, pero aun se puede hacer uso de una heuristica adecuada que nos puede permitir hacer una busqueda un poco mas informada, permitiendo mermar el tiempo y la memoria al explorar menos nodos.
+- Se usó Breadh First Search (BFS) y A* debido a que el problema de la Torre de Hanoi requiere siempre de "pasos" los cuales se pueden catalogar como costo unitario, pero aun se puede hacer uso de una heuristica adecuada que nos puede permitir hacer una busqueda un poco mas informada, permitiendo mermar la memoria al explorar menos nodos.
 
 ### 1. Completitud
 
@@ -41,8 +41,6 @@ BFS es el peor en memoria, A* mejora un poco pero ambos siguen siendo limitados 
 **BFS:** Muy costoso. En el peor caso, explora todos los nodos hasta la profundidad de la solución. Como la profundidad óptima es 2^n - 1, la complejidad temporal es exponencial.
 
 <strong>A*:</strong> También es exponencial en el peor caso (no existe algoritmo en tiempo polinómico para Torre de Hanoi), pero suele expandir menos nodos que BFS gracias a la guía de la heurística.
-
-A* es preferible en tiempo, aunque sigue siendo exponencial.
 
 ### Conclusión
 
