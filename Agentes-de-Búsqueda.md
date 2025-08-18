@@ -122,4 +122,8 @@ Entonces:
 
 <img width="455" height="34" alt="image" src="https://github.com/user-attachments/assets/671fba09-221f-47fc-8bad-8876d5c9ad86" />
 
+### Prueba el código
 
+se encuentra en la carpeta "Agent" y te vas a encontrar con una salida descriptiva parecida a la siguiente donde se encuentra la comparación del algoritmo BFS(ciega) con A*(informada) donde se detalla tiempo, nodos expandidos y pasos de la solución encontrada por cada uno
+
+<img width="396" height="715" alt="image" src="https://github.com/user-attachments/assets/b494240b-e62c-4d6a-84af-83c78fcf9ec5" />
