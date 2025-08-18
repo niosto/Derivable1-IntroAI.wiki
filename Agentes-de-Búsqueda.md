@@ -6,6 +6,7 @@ La Torre de Hanoi es un clásico en problemas de búsqueda: sencillo de describi
 ## Modelado del problema: Torre de Hanoi
 
 **Estados:** distribución de los discos en las tres torres.
+
 Ejemplo con 3 discos: ((3,2,1), (), ()) significa que todos los discos están en la primera torre, de mayor a menor.
 
 **Estado inicial:** todos los discos en una torre.
