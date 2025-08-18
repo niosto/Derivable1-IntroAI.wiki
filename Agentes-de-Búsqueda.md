@@ -3,6 +3,24 @@
 
 La Torre de Hanoi es un clásico en problemas de búsqueda: sencillo de describir, pero con un crecimiento exponencial en la dificultad que lo hace muy interesante para analizar completitud, optimalidad, tiempo y memoria de los algoritmos.
 
+## Modelado del problema: Torre de Hanoi
+
+**Estados:** distribución de los discos en las tres torres.
+Ejemplo con 3 discos: ((3,2,1), (), ()) significa que todos los discos están en la primera torre, de mayor a menor.
+
+**Estado inicial:** todos los discos en una torre.
+Ejemplo: ((3,2,1), (), ()).
+
+**Estado meta:** todos los discos en la torre destino.
+Ejemplo: ((), (), (3,2,1)).
+
+**Acciones:** mover el disco superior de una torre a otra, siempre que:
+
+La torre de destino esté vacía, o
+
+El disco superior de la torre destino sea mayor que el disco que se mueve.
+
+**Costo:** cada movimiento cuesta 1.
 
 ## Representacion de una solución: Agente
 
