@@ -1,5 +1,4 @@
-# Proyecto:
-## Torre de Hanoi como problema de busqueda
+# Proyecto: Torre de Hanoi como problema de busqueda
 
 La Torre de Hanoi es un clásico en problemas de búsqueda: sencillo de describir, pero con un crecimiento exponencial en la dificultad que lo hace muy interesante para analizar completitud, optimalidad, tiempo y memoria de los algoritmos.
 
